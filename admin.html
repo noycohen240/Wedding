@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="./css/admin.css" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<section id="adminLockScreen" class="lock-card">
+        <h3>כניסה לניהול הגלריה</h3>
+        <p>הזינו קוד גישה כדי לצפות בתמונות ולנהל אותן.</p>
+        <div class="lock-form">
+            <input type="password" id="adminPasswordInput" placeholder="קוד גישה" autocomplete="off" />
+            <button type="button" id="adminUnlockBtn">כניסה</button>
+        </div>
+        <p id="adminLockError" class="lock-error"></p>
+    </section>
+
+    <main id="adminContent" class="admin-section" style="display: none;">
+        <div class="admin-toolbar">
+            <button type="button" id="adminLockBtn" class="secondary-btn">נעילת עמוד</button>
+        </div>
+        <div id="adminPhotosContainer"></div>
+    </main>
+<script type="module" src="./js/admin.js"></script>
