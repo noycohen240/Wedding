@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Noy & Nissim | Wedding Gallery</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+    <header class="hero">
+
+        <p class="subtitle">THE WEDDING OF</p>
+
+        <h1>Noy & Nisim</h1>
+
+        <p class="wedding-date">15.09.2027</p>
+
+        <div class="divider"></div>
+
+        <h2>הרגעים שלנו, דרך העיניים שלכם</h2>
+
+        <p class="description">
+            אנחנו רוצים לשמור כל רגע מהיום המיוחד שלנו.
+            שתפו אותנו בתמונות שצילמתם במהלך הערב 🤍
+        </p>
+
+    </header>
+
+    <main>
+
+        <div class="upload-section">
+
+    <h3>שתפו אותנו ברגע שלכם 🤍</h3>
+
+    <p>בחרו תמונות מהטלפון והוסיפו אותן לגלריה המשותפת</p>
+
+    <label for="photoInput" class="upload-label">
+        + בחירת תמונות
+    </label>
+
+    <input
+        type="file"
+        id="photoInput"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+    >
+
+    <p id="selectedCount">לא נבחרו תמונות</p>
+
+    <div id="previewContainer" class="preview-container"></div>
+
+    <button id="uploadBtn" disabled>
+        העלאת תמונות 🤍
+    </button>
+
+    <p id="uploadMessage" class="upload-message"></p>
+
+</div>
+
+        <section class="gallery-link">
+
+            <h3>רוצים לראות את התמונות?</h3>
+
+            <a href="gallery.html">
+                לצפייה בגלריה המשותפת
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Made with love | Noy & Nisim
+    </footer>
+
+    <script type="module" src="./js/upload.js"></script>
+
+</body>
+</html>

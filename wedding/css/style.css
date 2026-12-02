@@ -1,0 +1,280 @@
+
+/* General settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #FAF7F2;
+    color: #756453;
+    text-align: center;
+    direction: rtl;
+}
+
+/* Header */
+
+.hero {
+    padding: 70px 20px 40px;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    color: #A68B72;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: normal;
+    color: #9C8064;
+    direction: ltr;
+}
+
+.wedding-date {
+    margin-top: 15px;
+    font-size: 18px;
+    letter-spacing: 3px;
+    direction: ltr;
+}
+
+.divider {
+    width: 80px;
+    height: 1px;
+    background-color: #C9A875;
+    margin: 30px auto;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.description {
+    max-width: 450px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+/* Upload section */
+
+.upload-section {
+    background-color: #FFFFFF;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 35px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.upload-section h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.upload-section p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+button {
+    background-color: #A68B72;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #876D56;
+}
+
+/* Gallery link */
+
+.gallery-link {
+    padding: 35px 20px;
+}
+
+.gallery-link h3 {
+    margin-bottom: 15px;
+}
+
+.gallery-link a {
+    color: #9C8064;
+    text-decoration: none;
+    border-bottom: 1px solid #C9A875;
+    padding-bottom: 5px;
+}
+
+/* Footer */
+
+footer {
+    padding: 30px;
+    font-size: 13px;
+    color: #A68B72;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+}
+
+
+
+/* Upload button */
+
+.upload-label {
+    display: inline-block;
+    background-color: #A68B72;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px 0;
+}
+
+.upload-label:hover {
+    background-color: #876D56;
+}
+
+#photoInput {
+    display: none;
+}
+
+/* Preview gallery */
+
+.preview-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.preview-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.remove-btn {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #8c5d55;
+    font-size: 20px;
+}
+
+.upload-message {
+    margin-top: 15px;
+    color: #9C8064;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 44px 16px 24px;
+    }
+
+    h1 {
+        font-size: 36px;
+        line-height: 1.15;
+    }
+
+    .wedding-date {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .description {
+        font-size: 15px;
+        padding: 0 6px;
+    }
+
+    .upload-section,
+    .lock-card {
+        margin: 20px 14px;
+        padding: 24px 16px;
+        border-radius: 14px;
+    }
+
+    button,
+    .upload-label {
+        width: 100%;
+        max-width: 320px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .preview-container,
+    #galleryContainer,
+    #adminPhotosContainer {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .remove-btn,
+    .lightbox-close {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .lightbox-backdrop img {
+        max-width: 95vw;
+        max-height: 82vh;
+    }
+}
