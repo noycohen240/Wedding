@@ -8,7 +8,7 @@ const selectedCount = document.getElementById("selectedCount");
 const uploadMessage = document.getElementById("uploadMessage");
 
 const MAX_PHOTOS = 10;
-const MAX_FIRESTORE_BYTES = 750 * 1024; // מגבלה בטוחה כדי לא לחרוג ממגבלת 1MB של מסמך ב-Firestore
+const MAX_FIRESTORE_BASE64_CHARS = 950_000; // בערך 710KB מקוריים - גבול בטוח מתחת ל-1MB של Firestore
 
 let selectedFiles = [];
 
@@ -26,10 +26,6 @@ photoInput.addEventListener("change", function () {
 
     for (const file of files) {
         if (!file.type.startsWith("image/")) continue;
-        if (file.size > MAX_FIRESTORE_BYTES) {
-            uploadMessage.textContent = `התמונה "${file.name}" גדולה מדי לשמירה ישירה במסד הנתונים (עד כ-750KB). בחרי תמונה קלה יותר.`;
-            continue;
-        }
         selectedFiles.push(file);
     }
 
@@ -73,10 +69,32 @@ function updatePreview() {
     uploadBtn.disabled = selectedFiles.length === 0;
 }
 
-function readFileAsDataURL(file) {
+function compressImageToDataURL(file, maxWidth = 1200, quality = 0.8) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
+        reader.onload = (event) => {
+            const img = new Image();
+            img.onload = () => {
+                let width = img.width;
+                let height = img.height;
+
+                if (width > maxWidth) {
+                    height = Math.round((height * maxWidth) / width);
+                    width = maxWidth;
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, width, height);
+
+                resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = (err) => reject(err);
+            img.src = event.target.result;
+        };
         reader.onerror = (err) => reject(err);
         reader.readAsDataURL(file);
     });
@@ -86,16 +104,20 @@ uploadBtn.addEventListener("click", async function () {
     if (selectedFiles.length === 0) return;
 
     uploadBtn.disabled = true;
-    uploadMessage.textContent = "מעלה תמונות...";
+    uploadMessage.textContent = "מכווץ ומעלה תמונות...";
 
     try {
         for (let i = 0; i < selectedFiles.length; i++) {
-            uploadMessage.textContent = `מעלה תמונה ${i + 1} מתוך ${selectedFiles.length}...`;
+            uploadMessage.textContent = `מעבד ומעלה תמונה ${i + 1} מתוך ${selectedFiles.length}...`;
             const file = selectedFiles[i];
-            const imageDataUrl = await readFileAsDataURL(file);
+            const compressedDataUrl = await compressImageToDataURL(file, 1200, 0.8);
+
+            if (compressedDataUrl.length > MAX_FIRESTORE_BASE64_CHARS) {
+                throw new Error(`התמונה "${file.name}" עדיין גדולה מדי גם לאחר דחיסה.`);
+            }
 
             await addDoc(collection(db, "photos"), {
-                imageUrl: imageDataUrl,
+                imageUrl: compressedDataUrl,
                 fileName: file.name,
                 createdAt: serverTimestamp()
             });
@@ -107,7 +129,7 @@ uploadBtn.addEventListener("click", async function () {
         updatePreview();
     } catch (error) {
         console.error("שגיאה בהעלאה:", error);
-        uploadMessage.textContent = "שגיאה בהעלאת התמונות";
+        uploadMessage.textContent = error.message || "שגיאה בהעלאת התמונות";
         uploadBtn.disabled = false;
     }
 });
