@@ -127,6 +127,28 @@ footer {
     color: #A68B72;
 }
 
+.wedding-icon,
+.wedding-rings-svg {
+  color: #9c825a;
+  vertical-align: middle;
+}
+
+.wedding-icon {
+  font-size: 24px;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.heart-icon {
+  position: relative;
+  top: 2%; /* מסיט מעט למטה — אפשר לשנות ל-2px או 4px לפי העין */
+  font-size: 20px;
+  line-height: 1;
+  color: #9c825a;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 250, 'GRAD' 0, 'opsz' 24;
+}
+
+
 /* Mobile */
 
 @media (max-width: 600px) {
